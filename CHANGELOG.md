@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — proposed dependency security hotfix
+- Scope a temporary override of node-gyp 13.2.0 to @electron/rebuild 4.2.1. The released node-gyp version supports tar ^8.0.2; avoid directly overriding tar across its breaking API change.
+- Align Node.js engine requirements with node-gyp 13.2.0; run CI on Node 24 and require npm audit to pass at the high severity threshold.
+- macOS ARM64 installation and native rebuild succeeded on v0.2.1; the new dependency graph, postinstall and GUI require fresh validation. No claim of zero vulnerabilities until audited.
+
 ## 0.2.1 — dependency installation hotfix
 - Replace the unavailable grapheme add-on 0.3.0 with the published 0.4.0, aligned with xterm.js 6.0.0 and fit 0.11.0.
 - Pin Electron rebuild 4.2.1 and document its minimum Node 22.12 requirement.
