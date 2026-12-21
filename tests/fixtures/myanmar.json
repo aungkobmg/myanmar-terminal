@@ -1,0 +1,49 @@
+[
+  {
+    "text": "ကြောင်မ",
+    "manual": "ကြောင်|မ",
+    "focus": "wide versus narrow"
+  },
+  {
+    "text": "ကြော်မ",
+    "manual": "ကြော်|မ",
+    "focus": "pre-base vowel and medial"
+  },
+  {
+    "text": "ပြဿနာ",
+    "manual": "ပြ|ဿ|နာ",
+    "focus": "ligature and spacing"
+  },
+  {
+    "text": "မြန်မာ",
+    "manual": "မြန်|မာ",
+    "focus": "medial ra"
+  },
+  {
+    "text": "မင်္ဂလာပါ",
+    "manual": "မင်္ဂ|လာ|ပါ",
+    "focus": "kinzi"
+  },
+  {
+    "text": "မန္တလေး",
+    "manual": "မန္တ|လေး",
+    "focus": "stacking; manual split is NOT authoritative"
+  },
+  {
+    "text": "လက်ရှိ",
+    "manual": "လက်|ရှိ",
+    "focus": "unequal widths"
+  },
+  {
+    "text": "ကျွန်တော်တို့၏ အခွင့်အရေး",
+    "focus": "complex mixed marks"
+  },
+  {
+    "text": "BMG ဂီတ 2027 / ၀၁၂၃၄၅၆၇၈၉",
+    "focus": "mixed ASCII and Myanmar"
+  },
+  {
+    "text": "ကေ ကျ ကြ ကွ ကှ က္က",
+    "focus": "medials, virama and pre-base vowel"
+  }
+]

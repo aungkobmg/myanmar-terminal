@@ -1,0 +1,1 @@
+This source prototype does not bundle external library code or fonts. npm dependencies have their own licenses and copyright notices; retain those notices when distributing any compiled package. Padauk is separately available under SIL Open Font License 1.1. The proposed MIT license applies only to original prototype code; verify all dependency licenses before distribution.

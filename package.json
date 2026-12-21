@@ -1,0 +1,28 @@
+{
+  "name": "myanmar-terminal",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Myanmar Unicode terminal research prototype with multi-cell layout experiments and TUI compatibility fixtures",
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-rebuild -f -w node-pty",
+    "test": "node --test tests/*.test.cjs",
+    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/renderer.js && node --check src/layout.js && node --check src/lab.js && npm test",
+    "fixture": "node scripts/tui-fixture.cjs"
+  },
+  "dependencies": {
+    "@xterm/xterm": "5.5.0",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/addon-unicode-graphemes": "0.3.0",
+    "node-pty": "1.1.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "@electron/rebuild": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

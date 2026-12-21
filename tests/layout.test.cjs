@@ -1,0 +1,14 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {allocate,splitManual,splitGraphemes}=require('../src/layout.js');
+test('multiple cells preserve block text and contiguous cell ranges',()=>{const widths={'ကြောင်':41,'မ':13};const a=allocate(splitManual('ကြောင်|မ'),s=>widths[s],16);assert.deepEqual(a.map(x=>[x.text,x.cells,x.start,x.end]),[['ကြောင်',3,0,3],['မ',1,3,4]]);assert.equal(a.map(x=>x.text).join(''),'ကြောင်မ');});
+test('exact width has no extra cell',()=>assert.equal(allocate(['က'],()=>20,20)[0].cells,1));
+test('nonzero cell for zero advance',()=>assert.equal(allocate(['x'],()=>0,20)[0].cells,1));
+test('invalid widths rejected',()=>{assert.throws(()=>allocate(['a'],()=>NaN,20));assert.throws(()=>allocate(['a'],()=>10,0));});
+test('segmentation preserves original sequence',()=>{for(const text of ['ကြောင်မ','ကြော်','ပြဿနာ','မင်္ဂလာပါ','မြန်မာ','ကျွန်တော်တို့၏ အခွင့်အရေး'])assert.equal(splitGraphemes(text).join(''),text);});
+const {memoMeasure,blockAt,splitRun}=require('../src/layout.js');
+const corpus=require('./fixtures/myanmar.json');
+test('ink overhang expands allocation without reducing advance',()=>{const x=allocate(['ကြော်'],()=>({advance:30,left:4,right:35}),16)[0];assert.equal(x.extent,39);assert.equal(x.cells,3);assert.equal(x.slack,9);});
+test('both ends of each occupied block map to the same item',()=>{const a=allocate(['ကြောင်','မ'],s=>s==='မ'?13:41,16);assert.equal(blockAt(a,0),a[0]);assert.equal(blockAt(a,2),a[0]);assert.equal(blockAt(a,3),a[1]);assert.equal(blockAt(a,4),null);assert.equal(blockAt(a,-1),null);});
+test('bounded cache reuses and evicts measurements',()=>{let calls=0;const f=memoMeasure(s=>{calls++;return s.length;},2);f('a');f('b');f('a');assert.equal(calls,2);f('c');f('b');assert.equal(calls,4);});
+test('all corpus cases preserve exact code point sequence in every applicable split',()=>{for(const c of corpus){assert.equal(splitGraphemes(c.text).join(''),c.text);assert.equal(splitRun(c.text).join(''),c.text);if(c.manual)assert.equal(splitManual(c.manual).join(''),c.text);}});
+test('overflow and invalid ink metrics are rejected',()=>{assert.throws(()=>allocate(['a'],()=>({advance:12,left:Infinity}),12));assert.throws(()=>allocate(['a'],()=>Number.MAX_VALUE,1));});
+test('empty and trailing separator handling',()=>{assert.deepEqual(splitRun(''),[]);assert.deepEqual(splitManual('|မ||'),['မ']);assert.deepEqual(allocate([],()=>0,10),[]);});
