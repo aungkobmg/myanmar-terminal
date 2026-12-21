@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.2 — output-only visual multi-cell experiment
+- v0.3.1 classic widths owner screenshot: 11 spans, 3 too wide, 0 skipped; improved but not correct.
+- Add an opt-in output flow mode which measures shaped Myanmar spans and reallocates whole visual cells within available row capacity, without changing VT buffer cells. Fall back to fixed slots if capacity is insufficient. Exclude active/future cursor rows, wrapped lines, alternate buffer and selection.
+- Add seven pure layout/gating tests; macOS visual verification pending. No new dependencies or full TUI compatibility claim.
+
+## 0.3.1 — explicit DOM cell-slot experiment
+- Owner screenshot shows v0.3.0 joins worsened overlap. xterm DOM renderer applies the entire width difference as CSS letter-spacing.
+- Add an opt-in slot adapter to set exact logical block widths and zero letter-spacing for matched Myanmar spans. No shrinking, clipping if a slot is too narrow, and skipped-row/overflow diagnostics.
+- Compare grapheme and classic width policies; retain original baseline modes and add seven mapping tests. Visual result remains unverified.
+
+## 0.3.0 — experimental live Myanmar shaping
+- Add optional Myanmar shaping mode using the xterm.js character-joiner API and existing grapheme provider.
+- Preserve VT width policy and existing modes; add six joiner-range tests.
+- Owner screenshots on v0.2.2 show successful macOS shell launch, visibly broken Classic/Grapheme output, and improved reading preview. New mode awaits visual verification.
+- Dynamic multi-cell allocation and real TUI compatibility remain unimplemented/unverified.
+
 ## 0.2.2 — proposed dependency security hotfix
 - Scope a temporary override of node-gyp 13.2.0 to @electron/rebuild 4.2.1. The released node-gyp version supports tar ^8.0.2; avoid directly overriding tar across its breaking API change.
 - Align Node.js engine requirements with node-gyp 13.2.0; run CI on Node 24 and require npm audit to pass at the high severity threshold.

@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {matchSpans}=require('../src/myanmar-slots.js');
+const c=(text,width=1)=>({text,width});
+test('logical widths not UTF-16 lengths determine block allocation',()=>assert.deepEqual(matchSpans(['A ','ကြောင်','မ'],[c('A'),c(' '),c('ကြောင်',2),c('',0),c('မ')]),[{start:0,width:2,myanmar:false},{start:2,width:2,myanmar:true},{start:4,width:1,myanmar:true}]));
+test('multiple cells join into one Myanmar span',()=>assert.deepEqual(matchSpans(['မြန်မာ',' '],[c('မြ'),c('န်'),c('မာ'),c(' ')]),[{start:0,width:3,myanmar:true},{start:3,width:1,myanmar:false}]));
+test('mismatching or reordered content fails closed',()=>assert.equal(matchSpans(['မာမြန်'],[c('မြန်'),c('မာ')]),null));
+test('normalizes rendered nonbreaking spaces',()=>assert.deepEqual(matchSpans(['A\u00a0'],[c('A'),c(' ')]),[{start:0,width:2,myanmar:false}]));
+test('wide cell placeholder does not allocate a second time',()=>assert.deepEqual(matchSpans(['中','မြ'],[c('中',2),c('',0),c('မြ')]),[{start:0,width:2,myanmar:false},{start:2,width:1,myanmar:true}]));
+test('trailing blank cells allowed but omitted text rejected',()=>{assert.ok(matchSpans(['မ'],[c('မ'),c(' ')]));assert.equal(matchSpans(['မ'],[c('မ'),c('က')]),null);});
+test('invalid widths and incomplete spans rejected',()=>{assert.equal(matchSpans(['မ'],[c('မ',-1)]),null);assert.equal(matchSpans(['ကြောင်'],[c('ကြ')]),null);});

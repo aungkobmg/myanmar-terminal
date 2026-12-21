@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {planFlow,canFlow}=require('../src/flow-layout.js');
+const s=(width,myanmar=false)=>({width,myanmar});
+test('allocate extra visual cells to wide Myanmar blocks',()=>assert.deepEqual(planFlow([s(1,true),s(1),s(3,true)],[29,0,8],10,10),{widths:[3,1,1],used:5,changed:2}));
+test('exact measured width needs no extra cell',()=>assert.deepEqual(planFlow([s(2,true)],[20],10,4),{widths:[2],used:2,changed:0}));
+test('ASCII and other spans retain their logical widths',()=>assert.deepEqual(planFlow([s(4),s(1,true),s(2)],[NaN,15,99],10,8),{widths:[4,2,2],used:8,changed:1}));
+test('never exceed row width; fall back when there is insufficient capacity',()=>assert.equal(planFlow([s(4),s(1,true)],[0,31],10,7),null));
+test('invalid and overflow measurements fail closed',()=>{assert.equal(planFlow([s(1,true)],[Infinity],10,8),null);assert.equal(planFlow([s(1,true)],[10],0,8),null);assert.equal(planFlow([s(-1)],[0],10,8),null);assert.equal(planFlow([s(1,true)],[],10,8),null);});
+test('zero advance still occupies one visual cell',()=>assert.deepEqual(planFlow([s(2,true)],[0],10,3),{widths:[1],used:1,changed:1}));
+test('flow is restricted to unselected completed normal-buffer rows',()=>{const base={normal:true,cursorRow:false,wrapped:false,nextWrapped:false,selected:false};assert.equal(canFlow(base),true);for(const key of ['cursorRow','wrapped','nextWrapped','selected'])assert.equal(canFlow({...base,[key]:true}),false);assert.equal(canFlow({...base,normal:false}),false);});
