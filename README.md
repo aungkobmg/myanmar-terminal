@@ -4,7 +4,7 @@
 
 An open-source research prototype for readable Myanmar Unicode in terminal environments without sacrificing compatibility with the logical VT/ANSI cell grid. မြန်မာ Unicode စာသားများကို terminal အတွင်း မှန်ကန်စွာ ဖော်ပြနိုင်ရန် ရည်ရွယ်သော သုတေသန project ဖြစ်သည်။
 
-**Version 0.2.0 — experimental, not production ready.** This is an independent project, not a fork of mterm or Codex. No proprietary fonts or mterm code are bundled.
+**Version 0.2.1 — experimental, not production ready.** This is an independent project, not a fork of mterm or Codex. No proprietary fonts or mterm code are bundled.
 
 ## Project Manifesto
 
@@ -32,15 +32,13 @@ MyanmarTerminal သည် မြန်မာ Unicode အက္ခရာစနစ
 Open `src/lab.html` in a local browser. Install [Padauk](https://software.sil.org/padauk/) in Font Book if desired. Try `ကြောင်|မ`, `ကြော်|မ`, `ပြ|ဿ|နာ`. The vertical bar is a research segmentation delimiter, not part of the output. Compare manual blocks, Intl.Segmenter, and a full shaped run. Exact glyph font fallback and actual macOS rendering have not been verified. Measurements may differ from adjacent shaping context.
 
 ## Run on macOS Apple Silicon (target testing pending)
-With Node.js 22+ and Xcode Command Line Tools, review `package.json` and use a normal terminal in this source directory:
+With Node.js 22.12+ and Xcode Command Line Tools, review `package.json` and use a normal terminal in this source directory:
 
 ```sh
-npm run check
-npm install
-npm start
+npm run check && npm install && npm start
 ```
 
-`npm install` downloads dependencies and runs native-module build scripts. Review the output, do not bypass security checks, and do not use sudo to resolve errors. Electron and native node-pty compatibility still need target testing. The repository has no verified dependency lockfile yet. Do not use production credentials or confidential workloads in the prototype.
+`npm install` downloads dependencies and runs native-module build scripts. Review the output, do not bypass security checks, and do not use sudo to resolve errors. Electron and native node-pty compatibility still need target testing. The repository has no verified dependency lockfile yet. Version 0.2.1 aligns xterm.js 6.0.0 with its published fit 0.11.0 and experimental Unicode graphemes 0.4.0 packages, replacing the unavailable grapheme 0.3.0 version. These versions were checked against upstream package metadata; target installation remains to be tested. If installation fails, stop and report the first npm error rather than starting Electron. Do not use production credentials or confidential workloads in the prototype.
 
 - Classic terminal — standard xterm.js cell grid.
 - Grapheme terminal — experimental upstream xterm.js add-on; not the custom multi-cell algorithm.

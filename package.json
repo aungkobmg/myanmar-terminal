@@ -1,6 +1,6 @@
 {
   "name": "myanmar-terminal",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Myanmar Unicode terminal research prototype with multi-cell layout experiments and TUI compatibility fixtures",
   "license": "MIT",
@@ -13,16 +13,16 @@
     "fixture": "node scripts/tui-fixture.cjs"
   },
   "dependencies": {
-    "@xterm/xterm": "5.5.0",
-    "@xterm/addon-fit": "0.10.0",
-    "@xterm/addon-unicode-graphemes": "0.3.0",
+    "@xterm/xterm": "6.0.0",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-unicode-graphemes": "0.4.0",
     "node-pty": "1.1.0"
   },
   "devDependencies": {
     "electron": "45.8.2",
-    "@electron/rebuild": "^4.0.0"
+    "@electron/rebuild": "4.2.1"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   }
 }
