@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — output-only visual multi-cell experiment
+- v0.3.1 classic widths owner screenshot: 11 spans, 3 too wide, 0 skipped; improved but not correct.
+- Add an opt-in output flow mode which measures shaped Myanmar spans and reallocates whole visual cells within available row capacity, without changing VT buffer cells. Fall back to fixed slots if capacity is insufficient. Exclude active/future cursor rows, wrapped lines, alternate buffer and selection.
+- Add seven pure layout/gating tests; macOS visual verification pending. No new dependencies or full TUI compatibility claim.
+
 ## 0.3.1 — explicit DOM cell-slot experiment
 - Owner screenshot shows v0.3.0 joins worsened overlap. xterm DOM renderer applies the entire width difference as CSS letter-spacing.
 - Add an opt-in slot adapter to set exact logical block widths and zero letter-spacing for matched Myanmar spans. No shrinking, clipping if a slot is too narrow, and skipped-row/overflow diagnostics.

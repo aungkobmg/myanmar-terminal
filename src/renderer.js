@@ -15,19 +15,19 @@ async function start(kind,force=false){
   fit=new FitAddon.FitAddon();terminal.loadAddon(fit);
   if(kind==='grapheme'||kind==='myanmar'){if(!globalThis.UnicodeGraphemesAddon)throw Error('Experimental add-on unavailable');terminal.loadAddon(new UnicodeGraphemesAddon.UnicodeGraphemesAddon());}
   terminal.open(host);
-  if(kind==='myanmar'||kind==='myanmar-grid'){
+  if(kind==='myanmar'||kind==='myanmar-grid'||kind==='myanmar-flow'){
     if(typeof terminal.registerCharacterJoiner!=='function'||!globalThis.MyanmarJoiner)throw Error('Myanmar joiner unavailable');
     terminal.registerCharacterJoiner(MyanmarJoiner.joinMyanmar);
-    slotRenderer=attachMyanmarSlotRenderer(terminal,host,report=>{if(mode===kind)status.textContent=(kind==='myanmar-grid'?'Myanmar shaping (classic widths)':'Myanmar shaping (grapheme widths)')+' · '+report;});
+    slotRenderer=attachMyanmarSlotRenderer(terminal,host,report=>{if(mode===kind)status.textContent=(kind==='myanmar-flow'?'Myanmar output flow (not TUI-safe)':kind==='myanmar-grid'?'Myanmar shaping (classic widths)':'Myanmar shaping (grapheme widths)')+' · '+report;},{flow:kind==='myanmar-flow'});
   }
   fit.fit();terminal.onData(s=>{if(running)window.localTerminal.write(s);});terminal.onResize(({cols,rows})=>window.localTerminal.resize(cols,rows));
   disposeData=window.localTerminal.onData(s=>terminal?.write(s));disposeExit=window.localTerminal.onExit(c=>{running=false;terminal?.writeln(`\r\n[Shell exited: ${c}]`);status.textContent='Shell exited. Click Restart shell to open another.';buttons();});
   running=true;await window.localTerminal.start(terminal.cols,terminal.rows);
-  if(running)status.textContent=kind==='classic'?'Classic xterm.js · baseline mode':(kind==='myanmar'||kind==='myanmar-grid')?'Myanmar shaping · experimental explicit cell slots':'Experimental xterm.js grapheme add-on · width compatibility not guaranteed';terminal.focus();
+  if(running)status.textContent=kind==='classic'?'Classic xterm.js · baseline mode':(kind==='myanmar'||kind==='myanmar-grid'||kind==='myanmar-flow')?'Myanmar shaping · experimental explicit cell slots':'Experimental xterm.js grapheme add-on · width compatibility not guaranteed';terminal.focus();
  }catch(e){slotRenderer?.dispose();slotRenderer=null;running=false;status.textContent=`Unable to start terminal: ${e.message}`;disposeData?.();disposeExit?.();terminal?.dispose();terminal=null;host.replaceChildren();host.hidden=true;lab.hidden=false;}
  finally{starting=false;buttons();}
 }
-$('classic').onclick=()=>start('classic');$('grapheme').onclick=()=>start('grapheme');$('myanmar').onclick=()=>start('myanmar');$('myanmar-grid').onclick=()=>start('myanmar-grid');$('restart').onclick=()=>start(mode,true);
+$('classic').onclick=()=>start('classic');$('grapheme').onclick=()=>start('grapheme');$('myanmar').onclick=()=>start('myanmar');$('myanmar-grid').onclick=()=>start('myanmar-grid');$('myanmar-flow').onclick=()=>start('myanmar-flow');$('restart').onclick=()=>start(mode,true);
 $('lab').onclick=()=>{host.hidden=true;lab.hidden=false;closeReading();status.textContent='Unicode Lab · not connected to PTY';buttons();};
 $('preview').onclick=()=>{
  if(!terminal)return;const b=terminal.buffer.active,lines=[];

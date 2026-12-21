@@ -21,3 +21,7 @@ For a reproducible regression, report exact text, Unicode sequence, terminal siz
 ## v0.3.1 follow-up
 
 Owner screenshot of v0.3.0 Myanmar shaping shows severe overlap and excessive spacing. Do not merge on visual evidence of that version. Compare Myanmar shaping (grapheme widths) and Myanmar classic widths using the same short printf fixture. Record adjusted spans, too-wide slots and skipped rows; check cursor, selection, styles and line wraps. Clipping is a failure for complete visual fidelity, not a passing result. No real TUI verified yet.
+
+## v0.3.2 output flow
+
+v0.3.1 owner screenshot: classic width mode reported 11 Myanmar spans, 3 too wide and zero skipped rows; still fails complete visual fidelity. Compare output flow with classic widths using a short printf fixture. Record too-wide count and flow rows; verify exact copied Unicode. This mode is intentionally output-only: horizontal visual positions can differ from VT coordinates. Do not test it as a solution for Vim, tmux or cursor-addressed AI agent interfaces. Check fallback on narrow terminal, alternate screen, selection and wrapped rows. A zero overflow counter is not proof of correct shaping.
