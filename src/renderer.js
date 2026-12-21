@@ -11,17 +11,22 @@ async function start(kind,force=false){
  try{
   if(terminal){await window.localTerminal.stop();running=false;disposeData?.();disposeExit?.();terminal.dispose();terminal=null;host.replaceChildren();}
   host.hidden=false;lab.hidden=true;mode=kind;
-  terminal=new Terminal({fontFamily:'Menlo, Padauk, "Noto Sans Myanmar", monospace',fontSize:15,lineHeight:1.25,cursorBlink:true,scrollback:3000,allowProposedApi:kind==='grapheme',theme:{background:'#10151c',foreground:'#e5ebf4',cursor:'#32d6a1'}});
+  terminal=new Terminal({fontFamily:'Menlo, Padauk, "Noto Sans Myanmar", monospace',fontSize:15,lineHeight:1.25,cursorBlink:true,scrollback:3000,allowProposedApi:kind!=='classic',theme:{background:'#10151c',foreground:'#e5ebf4',cursor:'#32d6a1'}});
   fit=new FitAddon.FitAddon();terminal.loadAddon(fit);
-  if(kind==='grapheme'){if(!globalThis.UnicodeGraphemesAddon)throw Error('Experimental add-on unavailable');terminal.loadAddon(new UnicodeGraphemesAddon.UnicodeGraphemesAddon());}
-  terminal.open(host);fit.fit();terminal.onData(s=>{if(running)window.localTerminal.write(s);});terminal.onResize(({cols,rows})=>window.localTerminal.resize(cols,rows));
+  if(kind==='grapheme'||kind==='myanmar'){if(!globalThis.UnicodeGraphemesAddon)throw Error('Experimental add-on unavailable');terminal.loadAddon(new UnicodeGraphemesAddon.UnicodeGraphemesAddon());}
+  terminal.open(host);
+  if(kind==='myanmar'){
+    if(typeof terminal.registerCharacterJoiner!=='function'||!globalThis.MyanmarJoiner)throw Error('Myanmar joiner unavailable');
+    terminal.registerCharacterJoiner(MyanmarJoiner.joinMyanmar);
+  }
+  fit.fit();terminal.onData(s=>{if(running)window.localTerminal.write(s);});terminal.onResize(({cols,rows})=>window.localTerminal.resize(cols,rows));
   disposeData=window.localTerminal.onData(s=>terminal?.write(s));disposeExit=window.localTerminal.onExit(c=>{running=false;terminal?.writeln(`\r\n[Shell exited: ${c}]`);status.textContent='Shell exited. Click Restart shell to open another.';buttons();});
   running=true;await window.localTerminal.start(terminal.cols,terminal.rows);
-  if(running)status.textContent=kind==='classic'?'Classic xterm.js · baseline mode':'Experimental xterm.js grapheme add-on · width compatibility not guaranteed';terminal.focus();
+  if(running)status.textContent=kind==='classic'?'Classic xterm.js · baseline mode':kind==='myanmar'?'Myanmar shaping · experimental joined runs · original VT widths preserved':'Experimental xterm.js grapheme add-on · width compatibility not guaranteed';terminal.focus();
  }catch(e){running=false;status.textContent=`Unable to start terminal: ${e.message}`;disposeData?.();disposeExit?.();terminal?.dispose();terminal=null;host.replaceChildren();host.hidden=true;lab.hidden=false;}
  finally{starting=false;buttons();}
 }
-$('classic').onclick=()=>start('classic');$('grapheme').onclick=()=>start('grapheme');$('restart').onclick=()=>start(mode,true);
+$('classic').onclick=()=>start('classic');$('grapheme').onclick=()=>start('grapheme');$('myanmar').onclick=()=>start('myanmar');$('restart').onclick=()=>start(mode,true);
 $('lab').onclick=()=>{host.hidden=true;lab.hidden=false;closeReading();status.textContent='Unicode Lab · not connected to PTY';buttons();};
 $('preview').onclick=()=>{
  if(!terminal)return;const b=terminal.buffer.active,lines=[];

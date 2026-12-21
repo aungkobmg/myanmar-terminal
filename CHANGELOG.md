@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — experimental live Myanmar shaping
+- Add optional Myanmar shaping mode using the xterm.js character-joiner API and existing grapheme provider.
+- Preserve VT width policy and existing modes; add six joiner-range tests.
+- Owner screenshots on v0.2.2 show successful macOS shell launch, visibly broken Classic/Grapheme output, and improved reading preview. New mode awaits visual verification.
+- Dynamic multi-cell allocation and real TUI compatibility remain unimplemented/unverified.
+
 ## 0.2.2 — proposed dependency security hotfix
 - Scope a temporary override of node-gyp 13.2.0 to @electron/rebuild 4.2.1. The released node-gyp version supports tar ^8.0.2; avoid directly overriding tar across its breaking API change.
 - Align Node.js engine requirements with node-gyp 13.2.0; run CI on Node 24 and require npm audit to pass at the high severity threshold.

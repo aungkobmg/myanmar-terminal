@@ -1,10 +1,10 @@
 # Compatibility acceptance protocol
 
-Status as of v0.2.0: Node layout tests 11/11 passed in Linux; no macOS build, graphical shaping or real application test verified. All rows below are PENDING. Use disposable sessions, dummy text, and no business credentials. Record terminal mode, app version, OS, font version and window dimensions. Use the normal shell and existing sandbox restrictions.
+Baseline evidence: owner supplied macOS ARM64 v0.2.2 screenshots showing GUI and shell output; Classic and Grapheme mode Myanmar rendering visibly fails, reading preview improves visual shaping (exact code-point round trip not checked). Local 11/11 baseline tests and zero npm audit findings reported. v0.3.0 Myanmar shaping mode requires fresh testing. Use disposable sessions, dummy text, and no business credentials. Record terminal mode, app version, OS, font version and window dimensions. Use the normal shell and existing sandbox restrictions.
 
 | Test | Acceptance evidence | Status |
 |---|---|---|
-| Plain shell | Corpus has correct visible marks; copy round-trips exact Unicode | Pending |
+| Plain shell | Corpus has correct visible marks; copy round-trips exact Unicode | Classic/Grapheme failed on v0.2.2; Myanmar shaping pending |
 | ANSI fixture (`npm run fixture`) | END markers, style boundaries, redraw, alternate-screen return, resize | Pending |
 | Vim / Neovim | Open a scratch file with fixture text; cursor, editing, backspace, selection, resize | Pending |
 | tmux | Separate disposable session; panes, redraw and reflow match expected grid | Pending |
@@ -14,6 +14,6 @@ Status as of v0.2.0: Node layout tests 11/11 passed in Linux; no macOS build, gr
 | Reading preview | Normal shaping of copied/visible text; does not alter terminal buffer | Pending |
 | Performance | Record CPU/RAM and rendering latency on same hardware and workload | Pending |
 
-Test Classic and Grapheme modes separately. Compare visual output with the full shaped run in Unicode Lab and TextEdit. Distinguish input/encoding, text shaping, width calculation and application redraw failures. `tests/fixtures/myanmar.json` is the shared corpus. Manual split boundaries are experimental, not authoritative Myanmar linguistic segmentation. Do not mark a pass based on source review or a layout unit test alone.
+Test Classic, Grapheme and Myanmar shaping modes separately. Check the same text at different window widths, at the cursor, under mixed ANSI styles, during selection, and after cursor moves away. A joiner does not change the application's cell width contract. Compare visual output with the full shaped run in Unicode Lab and TextEdit. Distinguish input/encoding, text shaping, width calculation and application redraw failures. `tests/fixtures/myanmar.json` is the shared corpus. Manual split boundaries are experimental, not authoritative Myanmar linguistic segmentation. Do not mark a pass based on source review or a layout unit test alone.
 
 For a reproducible regression, report exact text, Unicode sequence, terminal size, font, mode, app version, expected vs actual and redacted screenshot. Never include API keys, account data, private paths or confidential input.
