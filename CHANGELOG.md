@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — explicit DOM cell-slot experiment
+- Owner screenshot shows v0.3.0 joins worsened overlap. xterm DOM renderer applies the entire width difference as CSS letter-spacing.
+- Add an opt-in slot adapter to set exact logical block widths and zero letter-spacing for matched Myanmar spans. No shrinking, clipping if a slot is too narrow, and skipped-row/overflow diagnostics.
+- Compare grapheme and classic width policies; retain original baseline modes and add seven mapping tests. Visual result remains unverified.
+
 ## 0.3.0 — experimental live Myanmar shaping
 - Add optional Myanmar shaping mode using the xterm.js character-joiner API and existing grapheme provider.
 - Preserve VT width policy and existing modes; add six joiner-range tests.
